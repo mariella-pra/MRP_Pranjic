@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: mrp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mrp
+      POSTGRES_PASSWORD: mrp
+      POSTGRES_DB: mrp
+    ports:
+      - "5432:5432"
+    volumes:
+      - mrp-data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mrp-data:
